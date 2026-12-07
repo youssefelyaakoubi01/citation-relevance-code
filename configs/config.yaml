@@ -442,6 +442,7 @@ release:                           # phase R14 : export propre du code et des do
       - tests/test_annotation_sheets.py
       - src/citation_relevance/release                     # outil de ce dépôt (lit paper/ et release/, absents de l'export)
       - tests/test_release.py
+      - scripts/release_all.sh       # chaîne du dépôt : son module n'est pas exporté
       - tests/test_paper.py                                # lisent paper/, le manuscrit, absent de l'export
       - tests/test_word.py
       - tests/test_structure.py                            # vérifie l'arborescence de ce dépôt, dont paper/

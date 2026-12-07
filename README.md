@@ -56,6 +56,7 @@ With the data archive unpacked, the reports that read the score files can be reb
   annotation was prepared and has not been run.
 - The targets `paper*` build the article from its LaTeX sources, which are not part of this deposit. The modules
   under `src/citation_relevance/paper/` are the programs that write its tables, figures, and numbers.
+- The targets `release-*` built this deposit itself; their module is not part of it.
 
 ## Licenses
 
