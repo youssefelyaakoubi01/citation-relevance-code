@@ -1,0 +1,61 @@
+[project]
+name = "citation-relevance"
+version = "0.1.0"
+description = "Detecting irrelevant references in scientific articles as citing->cited edge classification (MLP, GAT, HAN, genetic algorithm) on OpenAlex data"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+authors = [{ name = "Youssef El Yaakoubi" }]
+dependencies = [
+    # GPU stack verified on this machine (RTX A4500, driver CUDA 13.2)
+    "torch==2.14.1",
+    "torch-geometric==2.8.1",
+    "pyg-lib==0.9.0",              # neighbor sampling for mini-batches (wheel from data.pyg.org)
+    "sentence-transformers",
+    # data
+    "pyalex",
+    "pandas>=2.2",
+    "pyarrow",
+    "numpy",
+    # classical ML, genetic algorithm, hyper-parameter search
+    "scikit-learn",
+    "deap",
+    "optuna",
+    # plots, configuration
+    "matplotlib",
+    "pyyaml",
+    "python-dotenv",
+    "openpyxl>=3.1.5",
+    "python-docx>=1.2.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/citation_relevance"]
+
+# CUDA 13.0 build of PyTorch; everything else comes from PyPI.
+[tool.uv]
+environments = ["sys_platform == 'linux'"]
+find-links = ["https://data.pyg.org/whl/torch-2.14.0+cu130.html"]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

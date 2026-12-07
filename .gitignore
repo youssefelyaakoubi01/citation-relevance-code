@@ -1,0 +1,64 @@
+# secrets
+.env
+
+# environment
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# data: only the folders are tracked, never their content
+data/raw/*
+data/processed/*
+!data/**/.gitkeep
+
+# phase 12 (review feasibility): sentences of ICLR reviews, flagged cases, reading files, judgments and
+# OpenAlex counts; the reviews stay under the licence of their source and are never tracked
+review_feasibility/out/
+
+# model checkpoints, embeddings and other large artefacts
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.db
+logs/
+
+# article: auxiliary files of LaTeX (the PDF and paper/generated/ are versioned)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+
+# article: raw exports of the literature search (Scopus); only the derived files of paper/literature/ are tracked
+paper/RelatedWork.zip
+paper/literature/RelatedWork/
+# article: PDF of cited works given by the author for reading (publishers' files: never tracked, never published)
+paper/literature/pdfs/
+# article: Word template and sample files of the journal, given by the author (the journal's files: never tracked)
+paper/template_ije/
+# article: Word version in the template of the journal (make paper-word): paper/word/ is tracked whole (decision of
+# the author, 2026-12-04), rebuilt by one command
+
+# notebooks
+notebooks/.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# release (phase R14): the exported copy of the code and of the data, and its archives; rebuilt by one command
+# (release/manifest.json and release/zenodo.json are tracked)
+release/export/
+# working copy of the public repository of the code (phase R15): a git repository of its own, pushed to GitHub
+release/public/
